@@ -1,0 +1,22 @@
+# Installation: pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks
+
+  - repo: local
+    hooks:
+      - id: sops-encrypted
+        name: Secrets are SOPS-encrypted
+        entry: scripts/check-sops-encrypted.sh
+        language: script
+        files: \.ya?ml$
+
+  - repo: https://github.com/ansible/ansible-lint
+    rev: v26.11.1
+    hooks:
+      - id: ansible-lint
+        language_version: python3
+        files: ^ansible/
+        args: [--project-dir, ansible, -c, ansible/.ansible-lint, ansible/]
