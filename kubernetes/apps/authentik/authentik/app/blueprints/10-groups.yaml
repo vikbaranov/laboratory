@@ -22,3 +22,9 @@ entries:
   - model: authentik_core.group
     identifiers:
       name: grafana-admins
+  - model: authentik_core.group
+    identifiers:
+      name: harbor-users
+  - model: authentik_core.group
+    identifiers:
+      name: harbor-admins
