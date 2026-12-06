@@ -44,3 +44,9 @@ override.tf.json
 .terraformrc
 terraform.rc
 *.auto.tfvars
+# venv
+**/.venv
+# ansible
+ansible/vendor/
+# ansible-lint installs requirements.yml here
+ansible/.ansible/

@@ -7,3 +7,5 @@ creation_rules:
     age: age1w80auv3csedkn7dnx0dhkf09xuhgaughwngsrcs5w65u9m2m5qlqwck6f2
   - path_regex: talos/.*\.yaml$
     age: age1czdyydlu496ea2ray0lanehkxsrngd5s04gz5kvlgaqkhxlvmcaqlzre6e
+  - path_regex: ansible/.*\.sops\.ya?ml$
+    age: age12fzcd57rp8m8ydg0wlgkt373twhylk5tsfns7tpl7dl8ph4h3gjsrp7xcm
