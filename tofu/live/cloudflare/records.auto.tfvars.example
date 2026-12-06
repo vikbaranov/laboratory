@@ -1,0 +1,14 @@
+records = {
+  # Routed through the Cloudflare tunnel: content/type/proxied/ttl are set automatically.
+  "app.example.com" = {
+    tunnel  = true
+    comment = "Served via cloudflared"
+  }
+
+  "nas.example.com" = {
+    type    = "A"
+    content = "192.168.1.10"
+    ttl     = 300
+    comment = "LAN only"
+  }
+}

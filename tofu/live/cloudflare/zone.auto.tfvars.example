@@ -1,0 +1,8 @@
+# state_passphrase is not set here: export TF_VAR_state_passphrase (e.g. via tofu/.env).
+
+account_id = "0123456789abcdef0123456789abcdef"
+zone_id    = "fedcba9876543210fedcba9876543210"
+
+zone_settings = {
+  min_tls_version = "1.2"
+}

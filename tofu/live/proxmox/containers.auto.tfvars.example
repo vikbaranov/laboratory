@@ -1,0 +1,24 @@
+# Full schema and defaults: tofu/modules/proxmox_lxc/variables.tf (var.containers).
+images = {
+  "debian-13"    = "debian-13-standard_13.6-1_amd64.tar.zst"
+}
+
+containers = {
+  docker-01 = {
+    vm_id        = 200
+    cpu_cores    = 2
+    memory       = 2048
+    disk_size    = 20
+    image        = "debian-13"
+    ipv4_address = "192.168.1.50/24"
+    ipv4_gateway = "192.168.1.1"
+    nesting      = true
+    keyctl       = true
+  }
+
+  dns-01 = {
+    vm_id   = 201
+    nesting = false
+    keyctl  = false
+  }
+}

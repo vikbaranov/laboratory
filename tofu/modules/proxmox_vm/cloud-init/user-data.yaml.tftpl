@@ -1,0 +1,21 @@
+#cloud-config
+timezone: UTC
+users:
+  - default
+  - name: ${jsonencode(username)}
+    shell: /bin/bash
+    ssh_authorized_keys: ${jsonencode(ssh_keys)}
+%{ if passwordless_sudo ~}
+    groups:
+      - sudo
+    sudo: ALL=(ALL) NOPASSWD:ALL
+%{ endif ~}
+%{ if length(packages) > 0 ~}
+package_update: true
+packages: ${jsonencode(packages)}
+%{ endif ~}
+%{ if install_guest_agent ~}
+runcmd:
+  - systemctl enable qemu-guest-agent
+  - systemctl start qemu-guest-agent
+%{ endif ~}
