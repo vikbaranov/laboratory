@@ -28,3 +28,10 @@ entries:
   - model: authentik_core.group
     identifiers:
       name: harbor-admins
+  - model: authentik_core.group
+    identifiers:
+      name: openbao-admins
+  - model: authentik_core.group
+    identifiers:
+      name: openbao-users
+
