@@ -19,6 +19,7 @@ configMapGenerator:
       - blueprints/41-app-paperless.yaml
       - blueprints/42-app-grafana.yaml
       - blueprints/43-app-harbor.yaml
+      - blueprints/44-app-openbao.yaml
 generatorOptions:
   # the chart references the ConfigMap by its plain name
   disableNameSuffixHash: true
