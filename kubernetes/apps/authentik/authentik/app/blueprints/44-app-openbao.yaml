@@ -37,9 +37,9 @@ entries:
     identifiers:
       slug: openbao
     attrs:
-      name: openbao
+      name: Openbao
       provider: !KeyOf provider
-      meta_launch_url: https://bao.sleepfox.ru
+      meta_launch_url: https://bao.sleepfox.ru:8200
       policy_engine_mode: any
 
   - model: authentik_policies.policybinding
