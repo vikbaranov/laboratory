@@ -1,5 +1,5 @@
 locals {
-  tunnel_cname = "${cloudflare_zero_trust_tunnel_cloudflared.lab.id}.cfargotunnel.com"
+  tunnel_cname = "${cloudflare_zero_trust_tunnel_cloudflared.homelab.id}.cfargotunnel.com"
 
   # Tunnel records become proxied CNAMEs to the tunnel; proxied records must use automatic TTL (1).
   records = {
@@ -17,8 +17,8 @@ resource "random_bytes" "tunnel_secret" {
   length = 32
 }
 
-resource "cloudflare_zero_trust_tunnel_cloudflared" "lab" {
-  name          = "lab"
+resource "cloudflare_zero_trust_tunnel_cloudflared" "homelab" {
+  name          = "homelab"
   account_id    = var.account_id
   tunnel_secret = random_bytes.tunnel_secret.base64
   config_src    = "local"

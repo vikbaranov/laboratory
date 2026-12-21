@@ -1,7 +1,7 @@
 terraform {
   backend "s3" {
     bucket = "terraform-1796073815"
-    key    = "cloudflare/terraform.tfstate"
+    key    = "cloudflare/new/terraform.tfstate"
     region = "us-east-005"
 
     endpoints = {

@@ -5,5 +5,4 @@ output "talos_masters" {
 output "containers" {
   description = "Created LXC containers by name."
   value       = module.lxc_containers.containers
-
 }

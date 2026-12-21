@@ -61,7 +61,9 @@ resource "proxmox_virtual_environment_container" "this" {
 
   lifecycle {
     # Changing the template forces replacement; a newer template must not rebuild running containers.
-    ignore_changes = [operating_system[0].template_file_id]
+    ignore_changes = [
+      operating_system
+    ]
 
     precondition {
       condition     = contains(local.os_types, coalesce(each.value.os_type, var.os_type))
