@@ -1,0 +1,8 @@
+---
+ansible_user: root
+
+timezone: UTC
+
+# Ansible connects as root with a key; the role default "no" would lock it out.
+security_ssh_permit_root_login: prohibit-password
+security_fail2ban_enabled: false

@@ -1,0 +1,25 @@
+---
+_openbao_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+_openbao_release_url: https://github.com/openbao/openbao/releases/download/v{{ openbao_version }}
+_openbao_deb: openbao_{{ openbao_version }}_linux_{{ _openbao_arch }}.deb
+_openbao_deb_path: /var/cache/openbao/{{ _openbao_deb }}
+
+# Hardcoded in the packaged systemd unit
+_openbao_config_file: /etc/openbao/openbao.hcl
+
+_openbao_seal_key_file: /etc/openbao/seal/static.key
+_openbao_seal_key_id: "{{ (openbao_static_seal_key | hash('sha256'))[:16] }}"
+
+_openbao_tls_files:
+  - { src: fullchain.pem, dest: tls.crt }
+  - { src: privkey.pem, dest: tls.key }
+
+_openbao_certbot_deploy_hook: |-
+  {% for f in _openbao_tls_files %}
+  install -o openbao -g openbao -m 0600 "$RENEWED_LINEAGE/{{ f.src }}" {{ openbao_tls_dir }}/{{ f.dest }}
+  {% endfor %}
+  systemctl reload openbao
+
+_openbao_cli_env:
+  BAO_ADDR: https://127.0.0.1:{{ openbao_port }}
+  BAO_TLS_SERVER_NAME: "{{ openbao_hostname }}"

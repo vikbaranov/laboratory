@@ -1,0 +1,6 @@
+---
+- name: Bootstrap base system
+  hosts: managed
+  roles:
+    - role: common
+    - role: geerlingguy.security

@@ -1,0 +1,5 @@
+---
+- name: OpenBao secrets manager
+  hosts: tag_openbao
+  roles:
+    - role: openbao

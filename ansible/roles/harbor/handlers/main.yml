@@ -1,0 +1,8 @@
+---
+# Skipped on a fresh install: install.sh has just applied harbor.yml itself.
+- name: Reconfigure harbor
+  ansible.builtin.shell:
+    cmd: "./prepare {{ harbor_install_extra_args }} && docker compose down && docker compose up -d"
+    chdir: "{{ harbor_install_dir }}"
+  when: "'harbor' in harbor_compose_ls.stdout_lines"
+  changed_when: true

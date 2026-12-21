@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# {{ ansible_managed }}
+set -euo pipefail
+
+[[ "${RENEWED_LINEAGE:-}" == "/etc/letsencrypt/live/{{ _certbot_cert_name }}" ]] || exit 0
+
+{{ certbot_deploy_hook }}

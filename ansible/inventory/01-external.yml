@@ -1,0 +1,11 @@
+---
+all:
+  children:
+    managed:
+      children:
+        external:
+          hosts:
+            # vps-01:
+            #   ansible_host: 203.0.113.10
+            #   ansible_port: 22
+        guests: # populated by 02-proxmox.yml

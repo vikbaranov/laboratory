@@ -1,0 +1,6 @@
+---
+- name: Harbor container registry
+  hosts: tag_harbor
+  roles:
+    - role: geerlingguy.docker
+    - role: harbor

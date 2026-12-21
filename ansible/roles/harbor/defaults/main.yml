@@ -1,0 +1,43 @@
+---
+harbor_version: "2.15.5"
+harbor_install_dir: /opt/harbor
+harbor_data_dir: /data
+
+harbor_hostname: "" # Required
+harbor_external_url: ""
+
+harbor_http_port: 80
+
+harbor_https_enabled: false
+harbor_https_port: 443
+
+# Issues the certificate with the certbot role
+harbor_certbot_enabled: false
+harbor_certbot_email: "" # Required when certbot enabled
+# harbor_cloudflare_api_token: "" # Required when certbot enabled, keep in *.sops.yaml
+harbor_ssl_cert: "{{ certbot_live_dir }}/fullchain.pem" # Required when certbot disabled
+harbor_ssl_key: "{{ certbot_live_dir }}/privkey.pem" # Required when certbot disabled
+
+harbor_admin_password: "" # Required, keep in *.sops.yaml
+
+harbor_db_password: "" # Required, keep in *.sops.yaml
+harbor_db_max_idle_conns: 100
+harbor_db_max_open_conns: 900
+harbor_db_conn_max_lifetime: "5m"
+harbor_db_conn_max_idle_time: "0"
+
+harbor_trivy_enabled: true
+
+# Passed to both install.sh and ./prepare
+harbor_install_extra_args: "{% if harbor_trivy_enabled %}--with-trivy{% endif %}"
+
+harbor_log_level: info
+harbor_log_rotate_count: 50
+harbor_log_rotate_size: 200M
+harbor_log_dir: /var/log/harbor
+
+harbor_jobservice_max_workers: 10
+
+harbor_upload_purging_enabled: true
+harbor_upload_purging_age: "168h"
+harbor_upload_purging_interval: "24h"

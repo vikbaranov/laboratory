@@ -1,0 +1,11 @@
+---
+harbor_hostname: harbor.boollab.dev
+harbor_external_url: https://harbor.boollab.dev
+harbor_https_enabled: true
+harbor_certbot_enabled: true
+
+harbor_trivy_enabled: false
+harbor_db_max_idle_conns: 10
+harbor_jobservice_max_workers: 2
+
+harbor_no_proxy: "localhost,127.0.0.1,boollab.dev,10.0.0.0/8,192.168.0.0/16"

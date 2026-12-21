@@ -1,0 +1,17 @@
+---
+_harbor_arch: "{{ 'arm64' if ansible_facts['architecture'] in ['aarch64', 'arm64'] else 'amd64' }}"
+# Since 2.16 installers are published per architecture: harbor-offline-installer-v2.16.0-amd64.tgz
+_harbor_installer_url: >-
+  https://github.com/goharbor/harbor/releases/download/v{{ harbor_version }}/harbor-offline-installer-v{{ harbor_version
+  }}{{ ('-' ~ _harbor_arch) if harbor_version is version('2.16.0', '>=') else '' }}.tgz
+# Marker shipped inside the offline installer; its presence means this version is extracted
+_harbor_images_archive: "{{ harbor_install_dir }}/harbor.v{{ harbor_version }}.tar.gz"
+
+_harbor_legacy_certbot_dir: "{{ harbor_install_dir }}/certbot"
+
+# ./prepare copies the certificate into {{ harbor_data_dir }}/secret/cert, nginx serves that copy
+_harbor_certbot_deploy_hook: |-
+  cd {{ harbor_install_dir }}
+  ./prepare {{ harbor_install_extra_args }}
+  docker compose up -d
+  docker compose restart proxy

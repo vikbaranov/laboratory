@@ -1,0 +1,77 @@
+# {{ ansible_managed }}
+
+hostname: {{ harbor_hostname }}
+
+http:
+  port: {{ harbor_http_port }}
+
+{% if harbor_https_enabled %}
+https:
+  port: {{ harbor_https_port }}
+  certificate: {{ harbor_ssl_cert }}
+  private_key: {{ harbor_ssl_key }}
+{% endif %}
+
+{% if harbor_external_url %}
+external_url: {{ harbor_external_url }}
+{% endif %}
+
+harbor_admin_password: {{ harbor_admin_password }}
+
+database:
+  password: {{ harbor_db_password }}
+  max_idle_conns: {{ harbor_db_max_idle_conns }}
+  max_open_conns: {{ harbor_db_max_open_conns }}
+  conn_max_lifetime: {{ harbor_db_conn_max_lifetime }}
+  conn_max_idle_time: {{ harbor_db_conn_max_idle_time }}
+
+data_volume: {{ harbor_data_dir }}
+
+trivy:
+  ignore_unfixed: false
+  skip_update: false
+  skip_java_db_update: false
+  offline_scan: false
+  security_check: vuln
+  insecure: false
+  timeout: 5m0s
+
+jobservice:
+  max_job_workers: {{ harbor_jobservice_max_workers }}
+  max_job_duration_hours: 24
+  job_loggers:
+    - STD_OUTPUT
+    - FILE
+  logger_sweeper_duration: 1
+
+notification:
+  webhook_job_max_retry: 3
+  webhook_job_http_client_timeout: 3
+
+log:
+  level: {{ harbor_log_level }}
+  local:
+    rotate_count: {{ harbor_log_rotate_count }}
+    rotate_size: {{ harbor_log_rotate_size }}
+    location: {{ harbor_log_dir }}
+
+_version: {{ harbor_version.split(".")[:2] | join(".") }}.0
+
+proxy:
+  http_proxy: {{ harbor_http_proxy | default('') }}
+  https_proxy: {{ harbor_https_proxy | default('') }}
+  no_proxy: {{ harbor_no_proxy | default('') }}
+  components:
+    - core
+    - jobservice
+    - trivy
+
+upload_purging:
+  enabled: {{ harbor_upload_purging_enabled | lower }}
+  age: {{ harbor_upload_purging_age }}
+  interval: {{ harbor_upload_purging_interval }}
+  dryrun: false
+
+cache:
+  enabled: false
+  expire_hours: 24

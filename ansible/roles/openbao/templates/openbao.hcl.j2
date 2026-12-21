@@ -1,0 +1,24 @@
+# {{ ansible_managed }}
+
+ui        = {{ openbao_ui | lower }}
+log_level = "{{ openbao_log_level }}"
+
+api_addr     = "https://{{ openbao_hostname }}:{{ openbao_port }}"
+cluster_addr = "https://{{ openbao_hostname }}:{{ openbao_cluster_port }}"
+
+storage "raft" {
+  path    = "{{ openbao_data_dir }}"
+  node_id = "{{ inventory_hostname }}"
+}
+
+listener "tcp" {
+  address         = "0.0.0.0:{{ openbao_port }}"
+  cluster_address = "0.0.0.0:{{ openbao_cluster_port }}"
+  tls_cert_file   = "{{ openbao_tls_dir }}/tls.crt"
+  tls_key_file    = "{{ openbao_tls_dir }}/tls.key"
+}
+
+seal "static" {
+  current_key_id = "{{ _openbao_seal_key_id }}"
+  current_key    = "file://{{ _openbao_seal_key_file }}"
+}

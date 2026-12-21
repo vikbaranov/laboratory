@@ -1,0 +1,69 @@
+---
+- name: Validate required variables
+  ansible.builtin.assert:
+    that:
+      - certbot_domains | length > 0
+      - certbot_email | length > 0
+      - (certbot_cloudflare_api_token | default('')) | length > 0
+    fail_msg: Set certbot_domains, certbot_email and certbot_cloudflare_api_token.
+    quiet: true
+
+- name: Install certbot
+  ansible.builtin.apt:
+    name: "{{ _certbot_packages }}"
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Create letsencrypt directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    mode: "0755"
+  loop:
+    - /etc/letsencrypt
+    - "{{ _certbot_hook_path | dirname }}"
+
+- name: Template Cloudflare credentials
+  ansible.builtin.template:
+    src: cloudflare.ini.j2
+    dest: "{{ _certbot_cloudflare_credentials }}"
+    mode: "0600"
+  no_log: true
+
+- name: Issue certificate
+  ansible.builtin.command:
+    cmd: >-
+      certbot certonly
+      --non-interactive
+      --agree-tos
+      --email {{ certbot_email }}
+      --dns-cloudflare
+      --dns-cloudflare-credentials {{ _certbot_cloudflare_credentials }}
+      --dns-cloudflare-propagation-seconds {{ certbot_dns_propagation_seconds }}
+      --cert-name {{ _certbot_cert_name }}
+      {% for domain in certbot_domains %}-d {{ domain }} {% endfor %}
+    creates: /etc/letsencrypt/live/{{ _certbot_cert_name }}/fullchain.pem
+
+- name: Install renewal hook
+  ansible.builtin.template:
+    src: deploy-hook.sh.j2
+    dest: "{{ _certbot_hook_path }}"
+    mode: "0755"
+  when: certbot_deploy_hook | length > 0
+
+- name: Remove renewal hook
+  ansible.builtin.file:
+    path: "{{ _certbot_hook_path }}"
+    state: absent
+  when: certbot_deploy_hook | length == 0
+
+- name: Enable renewal timer
+  ansible.builtin.systemd_service:
+    name: certbot.timer
+    enabled: true
+    state: started
+
+- name: Expose certificate directory
+  ansible.builtin.set_fact:
+    certbot_live_dir: /etc/letsencrypt/live/{{ _certbot_cert_name }}

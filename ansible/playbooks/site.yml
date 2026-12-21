@@ -1,0 +1,9 @@
+---
+- name: Bootstrap
+  ansible.builtin.import_playbook: bootstrap.yml
+
+- name: Harbor
+  ansible.builtin.import_playbook: harbor.yml
+
+- name: OpenBao
+  ansible.builtin.import_playbook: openbao.yml

@@ -1,0 +1,7 @@
+---
+_certbot_packages:
+  - certbot
+  - python3-certbot-dns-cloudflare
+_certbot_cloudflare_credentials: /etc/letsencrypt/cloudflare.ini
+_certbot_cert_name: "{{ certbot_domains | first }}"
+_certbot_hook_path: /etc/letsencrypt/renewal-hooks/deploy/{{ _certbot_cert_name }}.sh

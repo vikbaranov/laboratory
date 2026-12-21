@@ -1,0 +1,7 @@
+---
+certbot_domains: [] # Required, the first one names the certificate
+certbot_email: "" # Required, keep in *.sops.yaml
+# certbot_cloudflare_api_token: "" # Required, keep in *.sops.yaml
+certbot_dns_propagation_seconds: 120
+# Shell run as root after each renewal of this certificate, $RENEWED_LINEAGE is its live dir
+certbot_deploy_hook: ""
