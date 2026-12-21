@@ -21,7 +21,7 @@ module "lxc_containers" {
 
   containers       = local.containers
   template_file_id = proxmox_download_file.lxc_images[var.default_image].id
-  ssh_keys         = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMvViwc0MvMDxIZXAkP0xkTnEVU7UdhQVr36xEy4LPUM tmp"]
+  ssh_keys         = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEemqrUGzrLKfFF0Z0jZm1BhvBpvhGWAztfzL4woOFQi macos"]
 }
 
 module "talos_masters" {
