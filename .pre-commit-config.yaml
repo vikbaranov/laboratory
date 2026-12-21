@@ -11,7 +11,7 @@ repos:
         name: Secrets are SOPS-encrypted
         entry: scripts/check-sops-encrypted.sh
         language: script
-        files: \.ya?ml$
+        files: (\.ya?ml|\.sops\.env)$
 
   - repo: https://github.com/ansible/ansible-lint
     rev: v26.11.1
