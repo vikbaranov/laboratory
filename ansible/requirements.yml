@@ -6,7 +6,7 @@ roles:
     version: 8.0.1
 collections:
   - name: community.general
-    version: 13.5.1
+    version: 14.1.0
   - name: community.proxmox
     version: 2.1.0
   - name: community.sops
