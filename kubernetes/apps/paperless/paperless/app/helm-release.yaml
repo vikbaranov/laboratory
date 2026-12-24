@@ -9,7 +9,7 @@ spec:
     spec:
       url: oci://ghcr.io/helmforgedev/helm/paperless-ngx
       ref:
-        tag: 1.1.7
+        tag: 1.2.1
   interval: 1h
   releaseName: paperless
   dependsOn:
