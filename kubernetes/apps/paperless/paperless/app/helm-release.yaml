@@ -19,15 +19,15 @@ spec:
     fullnameOverride: paperless
 
     paperless:
-      url: https://paperless.sleepfox.ru
+      url: https://paperless.boollab.dev
       ocrLanguage: eng+rus+srp+srp_latn
       extraEnv:
         - name: PAPERLESS_ALLOWED_HOSTS
-          value: paperless.sleepfox.ru,paperless.apps.sleepfox.ru
+          value: paperless.boollab.dev,paperless.apps.boollab.dev
         - name: PAPERLESS_CSRF_TRUSTED_ORIGINS
-          value: https://paperless.sleepfox.ru,https://paperless.apps.sleepfox.ru
+          value: https://paperless.boollab.dev,https://paperless.apps.boollab.dev
         - name: PAPERLESS_CORS_ALLOWED_HOSTS
-          value: https://paperless.sleepfox.ru,https://paperless.apps.sleepfox.ru
+          value: https://paperless.boollab.dev,https://paperless.apps.boollab.dev
         # tesseract packs for languages not shipped in the image
         - name: PAPERLESS_OCR_LANGUAGES
           value: rus srp srp-latn

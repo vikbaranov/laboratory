@@ -7,7 +7,7 @@ spec:
     - name: ext-gw
       namespace: cilium-system
   hostnames:
-    - auth.sleepfox.ru
+    - auth.boollab.dev
   rules:
     - backendRefs:
         - name: authentik-server

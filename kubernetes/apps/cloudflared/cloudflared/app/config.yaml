@@ -7,6 +7,6 @@ no-autoupdate: true
 protocol: auto
 
 ingress:
-  - hostname: "*.sleepfox.ru"
+  - hostname: "*.boollab.dev"
     service: http://cilium-gateway-ext-gw.cilium-system.svc.cluster.local:80
   - service: http_status:404

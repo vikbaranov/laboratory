@@ -25,7 +25,7 @@ entries:
       # Grafana is LAN-only (int-gw)
       redirect_uris:
         - matching_mode: strict
-          url: https://grafana.apps.sleepfox.ru/login/generic_oauth
+          url: https://grafana.apps.boollab.dev/login/generic_oauth
       # "profile" carries the groups claim used by role_attribute_path
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
@@ -39,7 +39,7 @@ entries:
     attrs:
       name: Grafana
       provider: !KeyOf provider
-      meta_launch_url: https://grafana.apps.sleepfox.ru
+      meta_launch_url: https://grafana.apps.boollab.dev
       policy_engine_mode: any
 
   # members of grafana-users or grafana-admins (policy_engine_mode: any)

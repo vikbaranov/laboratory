@@ -9,8 +9,8 @@ spec:
     - name: ext-gw
       namespace: cilium-system
   hostnames:
-    - paperless.apps.sleepfox.ru # LAN via int-gw
-    - paperless.sleepfox.ru      # internet via cloudflared -> ext-gw
+    - paperless.apps.boollab.dev # LAN via int-gw
+    - paperless.boollab.dev      # internet via cloudflared -> ext-gw
   rules:
     - backendRefs:
         - name: paperless

@@ -26,9 +26,9 @@ entries:
       # provider_id "authentik" in PAPERLESS_SOCIALACCOUNT_PROVIDERS
       redirect_uris:
         - matching_mode: strict
-          url: https://paperless.sleepfox.ru/accounts/oidc/authentik/login/callback/
+          url: https://paperless.boollab.dev/accounts/oidc/authentik/login/callback/
         - matching_mode: strict
-          url: https://paperless.apps.sleepfox.ru/accounts/oidc/authentik/login/callback/
+          url: https://paperless.apps.boollab.dev/accounts/oidc/authentik/login/callback/
       # "profile" carries the groups claim used by PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
@@ -42,7 +42,7 @@ entries:
     attrs:
       name: Paperless
       provider: !KeyOf provider
-      meta_launch_url: https://paperless.sleepfox.ru
+      meta_launch_url: https://paperless.boollab.dev
       policy_engine_mode: any
 
   # members of paperless-users or paperless-admins (policy_engine_mode: any)

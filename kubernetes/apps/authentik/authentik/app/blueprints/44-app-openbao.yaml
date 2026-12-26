@@ -24,7 +24,7 @@ entries:
       signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       redirect_uris:
         - matching_mode: strict
-          url: https://bao.sleepfox.ru:8200/ui/vault/auth/oidc/oidc/callback
+          url: https://bao.boollab.dev:8200/ui/vault/auth/oidc/oidc/callback
         - matching_mode: strict
           url: http://localhost:8250/oidc/callback
       property_mappings:
@@ -39,7 +39,7 @@ entries:
     attrs:
       name: Openbao
       provider: !KeyOf provider
-      meta_launch_url: https://bao.sleepfox.ru:8200
+      meta_launch_url: https://bao.boollab.dev:8200
       policy_engine_mode: any
 
   - model: authentik_policies.policybinding

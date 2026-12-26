@@ -7,7 +7,7 @@ spec:
     - name: int-gw
       namespace: cilium-system
   hostnames:
-    - grafana.apps.sleepfox.ru
+    - grafana.apps.boollab.dev
   rules:
     - backendRefs:
         - name: vmks-grafana

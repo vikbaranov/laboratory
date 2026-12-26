@@ -36,7 +36,7 @@ entries:
 
   - model: authentik_brands.brand
     identifiers:
-      domain: auth.sleepfox.ru
+      domain: auth.boollab.dev
     attrs:
       default: false
       branding_title: Home

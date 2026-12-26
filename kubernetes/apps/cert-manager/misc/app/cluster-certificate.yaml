@@ -8,7 +8,7 @@ spec:
   issuerRef:
     kind: ClusterIssuer
     name: letsencrypt-prod
-  commonName: "apps.sleepfox.ru"
+  commonName: "apps.boollab.dev"
   dnsNames:
-  - "*.apps.sleepfox.ru"
-  - "apps.sleepfox.ru"
+  - "*.apps.boollab.dev"
+  - "apps.boollab.dev"
