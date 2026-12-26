@@ -2,13 +2,22 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "customManagers": [
-    {
-      "customType": "regex",
-      "managerFilePatterns": ["/kubernetes/apps/.+\\.ya?ml$/"],
-      "matchStrings": [
-        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+tag:\\s*(?<currentValue>\\S+)"
-      ]
-    }
+      {
+          "customType": "regex",
+          "managerFilePatterns": ["/kubernetes/apps/.+\\.ya?ml$/"],
+          "matchStrings": [
+              "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)(?: versioning=(?<versioning>\\S+))?\\s+tag:\\s*(?<currentValue>\\S+)"
+          ]
+      },
+      {
+          "description": "Pinned *_version variables in Ansible roles defaults",
+          "customType": "regex",
+          "managerFilePatterns": ["/ansible/roles/.+/defaults/main\\.ya?ml$/"],
+          "matchStrings": [
+              "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\s+\\w+_version:\\s*\"(?<currentValue>[^\"]+)\""
+          ],
+          "extractVersionTemplate": "^v(?<version>.+)$"
+      }
   ],
   "packageRules": [
    {
