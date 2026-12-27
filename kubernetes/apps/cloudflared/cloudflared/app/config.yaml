@@ -1,5 +1,5 @@
 # Tunnel ID is not a secret: tofu output / cloudflared tunnel list
-tunnel: dac5ee62-b95d-48cb-924e-7f77bccac45e
+tunnel: 7d7244ca-effd-4196-95c5-d4cf085b7b30
 credentials-file: /etc/cloudflared/creds/credentials.json
 metrics: 0.0.0.0:2000
 no-autoupdate: true
