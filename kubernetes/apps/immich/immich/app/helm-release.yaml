@@ -23,7 +23,7 @@ spec:
             image:
               repository: ghcr.io/immich-app/immich-server
               # renovate: datasource=docker depName=ghcr.io/immich-app/immich-server versioning=semver
-              tag: v3.4.3
+              tag: v4.0.1
             env:
               DB_USERNAME:
                 valueFrom:
