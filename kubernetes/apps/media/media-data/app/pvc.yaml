@@ -1,0 +1,12 @@
+# Mount whole at /data; subPath mounts break hardlinks
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: media-data
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: local-path
+  resources:
+    requests:
+      storage: 60Gi

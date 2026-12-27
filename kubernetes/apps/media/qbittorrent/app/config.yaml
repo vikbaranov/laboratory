@@ -1,0 +1,23 @@
+# Only applied on first start
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: qbittorrent-defaults
+data:
+  qBittorrent.conf: |
+    [LegalNotice]
+    Accepted=true
+
+    [BitTorrent]
+    Session\DefaultSavePath=/data/downloads/torrents
+    Session\Port=50413
+
+    [Preferences]
+    Connection\UPnP=false
+    WebUI\Address=*
+    WebUI\AuthSubnetWhitelist=10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+    WebUI\AuthSubnetWhitelistEnabled=true
+    WebUI\LocalHostAuth=false
+    WebUI\Port=8080
+    WebUI\ServerDomains=*
+    WebUI\UseUPnP=false

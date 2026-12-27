@@ -1,0 +1,28 @@
+---
+# yaml-language-server: $schema=https://k8s-schemas.home-operations.com/kustomize.toolkit.fluxcd.io/kustomization_v1.json
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: media-data
+spec:
+  components:
+    - ../../../../components/k8up-backup
+  dependsOn:
+    - name: local-path-provisioner
+      namespace: local-path-storage
+  decryption:
+    provider: sops
+  postBuild:
+    substitute:
+      k8up_name: media
+  interval: 1h
+  timeout: 5m
+  path: ./kubernetes/apps/media/media-data/app
+  prune: true
+  sourceRef:
+    kind: ExternalArtifact
+    name: media-data
+    namespace: flux-system
+  targetNamespace: media
+  # PVC stays Pending until an app mounts it
+  wait: false
