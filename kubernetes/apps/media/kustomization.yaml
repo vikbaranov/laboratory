@@ -7,3 +7,4 @@ resources:
   - qbittorrent/ks.yaml
   - jellyfin/ks.yaml
   - holyarrs/ks.yaml
+  - prowlarr/ks.yaml
