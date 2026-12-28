@@ -28,4 +28,9 @@ records = {
     content = "192.168.100.4"
     comment = "ProxmoxVE server"
   }
+  "edge.boollab.dev" = {
+    type    = "A"
+    content = "176.123.163.162"
+    comment = "Hiddify pull base hots"
+  }
 }
