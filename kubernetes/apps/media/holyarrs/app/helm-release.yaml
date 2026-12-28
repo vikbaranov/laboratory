@@ -47,7 +47,7 @@ spec:
           app:
             image:
               repository: docker.io/holyarrs/holyarrs
-              tag: 1.4.16
+              tag: 1.4.19
             env:
               HOLYARRS_ALLOWED_HOSTS: holyarrs.apps.boollab.dev
             probes:
