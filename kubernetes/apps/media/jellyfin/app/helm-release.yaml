@@ -76,7 +76,7 @@ spec:
           - path: /config
       cache:
         type: emptyDir
-        sizeLimit: 16Gi
+        sizeLimit: 8Gi
         globalMounts:
           - path: /cache
       data:
